@@ -75,3 +75,16 @@ def test_presets_load_cleanly() -> None:
     web = get_preset("web")
     assert web.image.format == "webp"
     assert web.video.codec == "libx264"
+
+    photos = get_preset("photos")
+    assert photos.image.format == "webp"
+    assert photos.image.strip_metadata is False
+
+    photos_compat = get_preset("photos-compat")
+    assert photos_compat.image.format == "jpeg"
+
+    videos = get_preset("videos")
+    assert videos.video.codec == "libx264"
+
+    videos_compact = get_preset("videos-compact")
+    assert videos_compact.video.codec == "libx265"

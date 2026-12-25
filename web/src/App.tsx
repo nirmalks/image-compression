@@ -322,9 +322,23 @@ export function App() {
           <div className="field">
             <label>Preset</label>
             <select value={selectedPreset} onChange={(e) => handlePresetChange(e.target.value)}>
-              <option value="web">Web (WebP q80 / H.264 CRF 24)</option>
-              <option value="social">Social (JPEG q78 / 1080p CRF 26)</option>
-              <option value="archive">Archive (AVIF q85 / HEVC CRF 20)</option>
+              {Object.keys(presets).length > 0 ? (
+                Object.entries(presets).map(([name, info]) => (
+                  <option key={name} value={name}>
+                    {name} — {info.description}
+                  </option>
+                ))
+              ) : (
+                <>
+                  <option value="web">web — Balanced (WebP q80 / H.264 CRF 24)</option>
+                  <option value="photos">photos — Personal photos (WebP q80, keep EXIF)</option>
+                  <option value="photos-compat">photos-compat — Universal JPEG q84</option>
+                  <option value="videos">videos — H.264 CRF 23</option>
+                  <option value="videos-compact">videos-compact — H.265 1080p CRF 26</option>
+                  <option value="social">social — JPEG q78 / 1080p CRF 26</option>
+                  <option value="archive">archive — AVIF q85 / HEVC CRF 20</option>
+                </>
+              )}
               <option value="custom">Custom</option>
             </select>
           </div>

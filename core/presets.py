@@ -1,10 +1,44 @@
-"""Built-in compression presets for common workflows."""
+"""Built-in compression presets for common workflows and media types."""
 
 from core.models import CompressionJobConfig, ImageConfig, RenameConfig, VideoConfig
 
 PRESETS: dict[str, dict] = {
+    "photos": {
+        "description": "Recommended for personal photos (food, flowers, travel): WebP q80, full res, keep EXIF",
+        "config": CompressionJobConfig(
+            image=ImageConfig(format="webp", quality=80, strip_metadata=False),
+            video=VideoConfig(codec="libx264", crf=23, preset="medium"),
+            rename=RenameConfig(template="{name}.{ext}"),
+        ),
+    },
+    "photos-compat": {
+        "description": "Universal photo compatibility & printing: JPEG q84, full res, keep EXIF",
+        "config": CompressionJobConfig(
+            image=ImageConfig(format="jpeg", quality=84, strip_metadata=False),
+            video=VideoConfig(codec="libx264", crf=23, preset="medium"),
+            rename=RenameConfig(template="{name}.{ext}"),
+        ),
+    },
+    "videos": {
+        "description": "Recommended for general video compression: H.264 CRF 23, AAC 128k",
+        "config": CompressionJobConfig(
+            image=ImageConfig(format="webp", quality=80, strip_metadata=False),
+            video=VideoConfig(codec="libx264", crf=23, preset="medium", audio_mode="aac"),
+            rename=RenameConfig(template="{name}.{ext}"),
+        ),
+    },
+    "videos-compact": {
+        "description": "Smaller video files for storage/sharing: H.265 CRF 26, max 1080p",
+        "config": CompressionJobConfig(
+            image=ImageConfig(format="webp", quality=78, max_width=1920, strip_metadata=True),
+            video=VideoConfig(
+                codec="libx265", crf=26, preset="medium", max_width=1920, max_height=1080
+            ),
+            rename=RenameConfig(template="{name}_compact.{ext}"),
+        ),
+    },
     "web": {
-        "description": "Balanced quality and small file size (WebP q80 / H.264 CRF 24)",
+        "description": "Balanced quality and small file size for websites (WebP q80 / H.264 CRF 24)",
         "config": CompressionJobConfig(
             image=ImageConfig(format="webp", quality=80, max_width=2048, strip_metadata=True),
             video=VideoConfig(codec="libx264", crf=24, preset="medium", max_width=1920),
