@@ -1,0 +1,1 @@
+"""Core media compression engine."""
