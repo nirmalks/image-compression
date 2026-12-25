@@ -83,3 +83,27 @@ def test_ffmpeg_discovery_and_encoders() -> None:
     assert source in {"explicit", "system_path", "imageio_ffmpeg"}
     encoders = get_available_encoders(ff_exe)
     assert encoders["libx264"] is True
+
+
+def test_multiframe_mpo_saves_primary_frame_as_webp(tmp_path: Path, monkeypatch) -> None:
+    """MPO phone photos report is_animated=True with mismatched secondary frame sizes."""
+    src = tmp_path / "portrait.jpg"
+    dst = tmp_path / "portrait.webp"
+    Image.new("RGB", (200, 300), (80, 120, 160)).save(src, format="JPEG")
+
+    orig_open = Image.open
+
+    def fake_open(path, *args, **kwargs):
+        im = orig_open(path, *args, **kwargs)
+        im.format = "MPO"
+        im.is_animated = True
+        im.n_frames = 2
+        return im
+
+    monkeypatch.setattr(Image, "open", fake_open)
+    size = compress_image(src, dst, ImageConfig(format="webp", quality=60))
+    assert size > 0
+    assert dst.exists()
+    with orig_open(dst) as out:
+        assert out.format == "WEBP"
+        assert out.size == (200, 300)

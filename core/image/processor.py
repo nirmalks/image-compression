@@ -27,7 +27,11 @@ def compress_image(
         try:
             with Image.open(source_path) as img:
                 exif_bytes, icc_profile = extract_metadata(img)
-                is_animated = getattr(img, "is_animated", False) and getattr(img, "n_frames", 1) > 1
+                is_animated = (
+                    img.format in {"GIF", "WEBP", "PNG"}
+                    and getattr(img, "is_animated", False)
+                    and getattr(img, "n_frames", 1) > 1
+                )
 
                 if is_animated and pil_format in {"GIF", "WEBP"}:
                     _save_animated(img, tmp_path, pil_format, config)
