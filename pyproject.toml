@@ -17,6 +17,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+web = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "httpx>=0.27.0",
+]
 dev = [
     "pytest>=8.0.0",
 ]
@@ -26,4 +31,7 @@ mediacompress = "cli.main:app"
 compress = "cli.main:app"
 
 [tool.setuptools.packages.find]
-include = ["core*", "cli*"]
+include = ["core*", "cli*", "api*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

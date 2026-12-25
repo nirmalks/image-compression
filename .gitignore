@@ -7,6 +7,10 @@ __pycache__/
 dist/
 build/
 
+# Node / Frontend
+web/node_modules/
+web/dist/
+
 # Compressed outputs & temp files
 compressed/
 *.tmp*
