@@ -1,5 +1,6 @@
 """FastAPI application entrypoint bound to localhost."""
 
+import sys
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -33,6 +34,12 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-web_dist = Path(__file__).resolve().parent.parent / "web" / "dist"
+def _resolve_web_dist() -> Path:
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS) / "web" / "dist"  # type: ignore[attr-defined]
+    return Path(__file__).resolve().parent.parent / "web" / "dist"
+
+
+web_dist = _resolve_web_dist()
 if web_dist.exists():
     app.mount("/", StaticFiles(directory=str(web_dist), html=True), name="web")
