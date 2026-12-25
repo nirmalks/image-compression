@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mediacompress"
+version = "0.1.0"
+description = "Image and video compression tool with CLI and web UI support"
+requires-python = ">=3.11"
+dependencies = [
+    "pillow>=10.0.0",
+    "pillow-heif>=0.16.0",
+    "imageio-ffmpeg>=0.5.1",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "pydantic>=2.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+mediacompress = "cli.main:app"
+compress = "cli.main:app"
+
+[tool.setuptools.packages.find]
+include = ["core*", "cli*"]
