@@ -80,6 +80,11 @@ def test_presets_load_cleanly() -> None:
     assert photos.image.format == "webp"
     assert photos.image.strip_metadata is False
 
+    people_casual = get_preset("people-casual")
+    assert people_casual.image.format == "webp"
+    assert people_casual.image.quality == 72
+    assert people_casual.image.max_width == 1920
+
     photos_compat = get_preset("photos-compat")
     assert photos_compat.image.format == "jpeg"
 

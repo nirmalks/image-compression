@@ -11,6 +11,14 @@ PRESETS: dict[str, dict] = {
             rename=RenameConfig(template="{name}.{ext}"),
         ),
     },
+    "people-casual": {
+        "description": "Casual/event photos of people: WebP q72, max 1920px",
+        "config": CompressionJobConfig(
+            image=ImageConfig(format="webp", quality=72, max_width=1920, strip_metadata=True),
+            video=VideoConfig(codec="libx264", crf=24, preset="medium", max_width=1920),
+            rename=RenameConfig(template="{name}.{ext}"),
+        ),
+    },
     "photos-compat": {
         "description": "Universal photo compatibility & printing: JPEG q84, full res, keep EXIF",
         "config": CompressionJobConfig(
